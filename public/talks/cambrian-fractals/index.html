@@ -308,7 +308,8 @@
   function show(n) {
     i = Math.max(0, Math.min(count - 1, n));
     if (scrollMode) {
-      slides[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      // scrollIntoView would also scroll the embedding page; move only the deck.
+      deckEl.scrollTo({ left: slides[i].offsetLeft - deckEl.offsetLeft, behavior: 'smooth' });
     } else {
       slides.forEach((s, k) => s.classList.toggle('active', k === i));
     }
