@@ -334,6 +334,10 @@ img { max-width: 100%; height: auto; }
   .post-nav { grid-template-columns: 1fr; }
   .post-nav .next { text-align: left; }
 }
+.back-to-posts {
+  margin: -1rem 0 2rem;
+  font-size: 0.9rem;
+}
 .post-nav .label {
   display: block;
   color: var(--text-soft);
