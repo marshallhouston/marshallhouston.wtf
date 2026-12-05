@@ -65,7 +65,17 @@ a:visited { color: var(--link-visited); }
 header.masthead {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: transform 0.2s ease;
 }
+header.masthead.tucked { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  header.masthead { transition: none; }
+}
+/* Anchor jumps land below the sticky bar, not under it. */
+html { scroll-padding-top: 4.5rem; }
 
 header.masthead .inner {
   max-width: var(--max-w);
@@ -92,6 +102,13 @@ header.masthead nav a {
   font-size: 0.9rem;
 }
 header.masthead nav a:hover { color: var(--link-hover); text-decoration: none; }
+header.masthead nav a[aria-current='page'] {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
 
 header.masthead .search-toggle {
   background: transparent;
@@ -128,25 +145,41 @@ header.masthead .search-toggle[data-tooltip]:hover::after {
 }
 header.masthead .search-toggle:hover { color: var(--link-hover); }
 
-.nav-toggle {
-  display: none;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  border-radius: 3px;
-  padding: 0.25em 0.6em;
-  font-size: 1rem;
-  font-family: inherit;
-  cursor: pointer;
-  line-height: 1;
+header.masthead nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+header.masthead .masthead-tools {
+  display: flex;
+  align-items: center;
 }
 
+/* Phones: five short links fit, so show them as a second row instead of
+   hiding them behind a menu button. Scrolls sideways if a link is added. */
 @media (max-width: 48em) {
-  .nav-toggle { display: inline-flex; }
-  header.masthead nav { display: none; flex-basis: 100%; }
-  header.masthead nav.open { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-top: 0.5rem; }
+  header.masthead .inner { gap: 0.5rem; padding: 0.6rem 1rem; }
+  header.masthead .masthead-tools { order: 2; margin-left: auto; }
+  header.masthead nav {
+    order: 3;
+    margin-left: 0;
+    flex-basis: 100%;
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  header.masthead nav::-webkit-scrollbar { display: none; }
   header.masthead nav a { margin-left: 0; }
+}
+
+/* Below the two-column breakpoint the sidebar would stack above every page's
+   content. Posts show a compact author card at the end instead. */
+@media (max-width: 63.99em) {
   .sidebar { display: none; }
+}
+@media (min-width: 64em) {
+  .post-author-card { display: none; }
 }
 
 .layout {

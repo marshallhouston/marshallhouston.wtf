@@ -1,6 +1,10 @@
 ---
 import Icon from './Icon.astro';
 
+// sidebar: the full stacked profile beside content on wide screens.
+// card: a compact row for the end of a post, where the sidebar is hidden.
+const { variant = 'sidebar' } = Astro.props as { variant?: 'sidebar' | 'card' };
+
 type IconName = 'link' | 'github' | 'linkedin' | 'rss';
 const links: { label: string; url: string; icon: IconName }[] = [
   { label: 'cosmicfarmland.wtf', url: 'https://cosmicfarmland.wtf', icon: 'link' },
@@ -11,10 +15,12 @@ const links: { label: string; url: string; icon: IconName }[] = [
 ];
 ---
 
-<aside class="author-profile">
+<aside class:list={['author-profile', variant]}>
   <img src="/assets/images/marshall.png" alt="marshall houston" class="avatar" width="110" height="110" />
-  <p class="name">marshall houston</p>
-  <p class="bio">writing about the cosmic farmland</p>
+  <div class="who">
+    <p class="name">marshall houston</p>
+    <p class="bio">writing about the cosmic farmland</p>
+  </div>
   <ul class="links">
     {links.map((l) => (
       <li><a href={l.url}><Icon name={l.icon} />{l.label}</a></li>
@@ -61,4 +67,28 @@ const links: { label: string; url: string; icon: IconName }[] = [
   .author-profile .links a:hover {
     color: var(--link-hover);
   }
+
+  .author-profile.card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin: 2rem 0;
+  }
+  .author-profile.card .avatar {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+  }
+  .author-profile.card .bio { margin: 0; }
+  .author-profile.card .links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-top: 1rem;
+  }
+  .author-profile.card .links li { margin: 0; }
 </style>
