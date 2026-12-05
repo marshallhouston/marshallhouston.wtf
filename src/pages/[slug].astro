@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import AuthorProfile from '../components/AuthorProfile.astro';
 import CapToggle from '../components/CapToggle.astro';
 import Icon from '../components/Icon.astro';
 import Giscus from '../components/Giscus.astro';
@@ -114,6 +115,8 @@ const jsonLd = {
   )}
 
   <p class="back-to-posts" data-pagefind-ignore><a href="/">← all posts</a></p>
+
+  <div class="post-author-card" data-pagefind-ignore><AuthorProfile variant="card" /></div>
 
   {related.length > 0 && (
     <section class="related" data-pagefind-ignore>

@@ -45,6 +45,14 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
 const ogImageUrl = new URL(ogImage, Astro.site).toString();
 const ogType = article ? 'article' : 'website';
 
+// Which top-level section this page sits in. Posts live at /<slug>, so an
+// article page counts as "posts" rather than matching by path.
+// Static output is file-per-page, so the build sees /kernels.html and /index.html.
+const path =
+  Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (url: string) =>
+  url === '/' ? path === '/' || !!article : path === url || path.startsWith(url + '/');
+
 // Identity schema, on every page.
 //
 // Two nodes, not one: the Person is who wrote this, the WebSite is the thing
@@ -141,14 +149,15 @@ const jsonLdGraph = {
     <header class="masthead">
       <div class="inner">
         <a href="/" class="site-title">{SITE_TITLE}</a>
-        <button class="nav-toggle" type="button" aria-label="toggle menu" aria-expanded="false">☰</button>
         <nav>
           {mainNav.map((link) => (
-            <a href={link.url}>{link.title}</a>
+            <a href={link.url} aria-current={isCurrent(link.url) ? 'page' : undefined}>{link.title}</a>
           ))}
+        </nav>
+        <div class="masthead-tools">
           <a class="search-toggle" href="/search" aria-label="search" data-tooltip="search"><Icon name="search" /></a>
           <CapToggle />
-        </nav>
+        </div>
       </div>
     </header>
     <div class="layout">
@@ -308,13 +317,37 @@ const jsonLdGraph = {
         init();
         document.addEventListener('astro:page-load', init);
 
-        document.addEventListener('click', function (e) {
-          const btn = e.target.closest && e.target.closest('.nav-toggle');
-          if (!btn) return;
-          const nav = btn.parentElement.querySelector('nav');
-          if (!nav) return;
-          const open = nav.classList.toggle('open');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        // Masthead tucks away while scrolling down a page and comes back on
+        // any scroll up, so the way home is one flick away without a
+        // permanent bar eating the reading area. Registered once; the header
+        // is looked up each time because ClientRouter swaps the body.
+        let lastY = window.scrollY;
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            const header = document.querySelector('header.masthead');
+            const y = window.scrollY;
+            if (header) {
+              const pastHeader = y > header.offsetHeight;
+              if (y > lastY + 4 && pastHeader && !header.contains(document.activeElement)) {
+                header.classList.add('tucked');
+              } else if (y < lastY - 4 || !pastHeader) {
+                header.classList.remove('tucked');
+              }
+            }
+            lastY = y;
+            ticking = false;
+          });
+        }, { passive: true });
+        // Keyboard users tabbing into a tucked header get it back.
+        document.addEventListener('focusin', function (e) {
+          const header = e.target.closest && e.target.closest('header.masthead');
+          if (header) header.classList.remove('tucked');
+        });
+        document.addEventListener('astro:page-load', function () {
+          lastY = window.scrollY;
         });
       })();
     </script>
