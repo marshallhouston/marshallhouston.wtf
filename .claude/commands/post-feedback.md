@@ -9,7 +9,7 @@ Generate a feedback review page for `$ARGUMENTS` and apply feedback once provide
 
 1. Run the generator:
    ```
-   bundle exec ruby _scripts/generate-feedback-html "$ARGUMENTS"
+   ruby _scripts/generate-feedback-html "$ARGUMENTS"
    ```
 
 2. Open the feedback page:

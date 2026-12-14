@@ -3,22 +3,22 @@ title: about
 description: who marshall is, how he uses ai, and what this site is not.
 ---
 
-i like to learn. i like to talk with others about what they're learning. learn together.
+i like to learn. i like to talk with others about what they're learning. learn together. learning is social.
 
 ## independence / disclaimer
 
-writings here are entirely my own. [cosmic farmland](https://cosmicfarmland.wtf) only exists in my brain (well, also in the spaces of community and connection with others but you get the gist).
+writings here are entirely my own.
 
 these writings do not represent the views, positions, or policies of my employer or any organization i am associated with. `<legalese yada yada>`
 
-the cosmic farmland is not pushing sponsored content. maybe that will change, and if so, i'll be real fucking clear about it. probably some sparkles or deep house club vibes saying "somebody paid me for this... and i believe in it so it's here... but sponsoredddddddd disclaimer."
+cosmic farmland does not have any sponsored content. if that changes, i'll be transparent about it.
 
 transparency is a tenet of the cosmic farmland.
 
 ## ai & co-intelligence
 
-i use ai tools in my work, in my writing, brainstorming, shitposting, research, and other tbd ways. i believe strongly in transparency about this collaboration rather than obscuring it. still must feel authentically me... but that's changeable and amorphous and will evolve so idk how exactly it'll look.
+i use ai tools. still must feel authentically me.
 
 when i write, ideas and perspective are mine. ai is a thinking partner, clarifier, braindumping partner, virtual rubber duck.
 
-ethan mollick's framing of co-intelligence as humans and ai working together openly heavily shapes this perspective.
+ethan mollick's framing of co-intelligence as humans and ai working together openly heavily shaped this perspective.
