@@ -1,14 +1,14 @@
 #!/usr/bin/env ruby
 # Generate a section-by-section feedback page for any markdown file.
-# Usage: bundle exec ruby _scripts/generate-feedback-html <file-path>
+# Usage: ruby _scripts/generate-feedback-html <file-path>
 # Output: feedback.html in the project root
 
 require 'yaml'
-require 'kramdown'
+require 'open3'
 require 'date'
 
 file_path = ARGV[0]
-abort "Usage: bundle exec ruby _scripts/generate-feedback-html <file-path>" unless file_path
+abort "Usage: ruby _scripts/generate-feedback-html <file-path>" unless file_path
 abort "File not found: #{file_path}" unless File.exist?(file_path)
 
 raw = File.read(file_path)
@@ -46,7 +46,10 @@ all_sections << { title: 'intro / hook', body: intro_md } unless intro_md.empty?
 all_sections.concat(sections)
 
 def md_to_html(text)
-  Kramdown::Document.new(text, input: 'GFM').to_html
+  # markdown via the repo's own micromark (kramdown left with Jekyll)
+  out, status = Open3.capture2('bun', '-e', 'import { micromark } from "micromark"; process.stdout.write(micromark(await Bun.stdin.text()))', stdin_data: text, chdir: File.join(__dir__, '..'))
+  abort 'micromark failed' unless status.success?
+  out
 end
 
 date_str    = Date.today.strftime('%B %-d, %Y').downcase
